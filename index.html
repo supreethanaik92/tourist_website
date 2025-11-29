@@ -1,0 +1,220 @@
+<html>
+<head>
+  <title>Namma Kudla — Travel Blog</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="logo">Namma <span>Kudla</span></a>
+      <nav class="nav">
+        <a href="#/">Home</a>
+        <a href="#/blog">Blog</a>
+        <a href="#/destinations">Destinations</a>
+        <a href="#/guides">Guides</a>
+        <a href="#/about">About</a>
+        <a href="#/contact" class="btn-outline">Contact</a>
+      </nav>
+      <button id="hamburger" class="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <strong>Namma Kudla</strong> — Celebrate culture, cuisine & coastal charm.</p>
+      <small>Built with • Milestone-1 </small>
+    </div>
+  </footer>
+
+  <template id="home-template">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Welcome to <span>Namma Kudla</span></h1>
+          <p>Discover the coastal culture, cuisine, and hidden gems of our city — tips, travel stories and guides by travellers & locals.</p>
+          <div class="hero-ctas">
+            <a href="#/blog" class="btn">Read Stories</a>
+            <a href="#/destinations" class="btn-outline">Explore Destinations</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img id="post-image" alt="post image" src="images/hero-banner.jpg" />
+        </div>
+      </div>
+    </section>
+
+    <section class="featured container">
+      <h2>Featured Posts</h2>
+      <div id="featured-list" class="cards"></div>
+    </section>
+
+    <section class="recent container">
+      <div class="grid-2">
+        <div>
+          <h3>Recent Posts</h3>
+          <div id="recent-list" class="list"></div>
+        </div>
+        <aside>
+          <h3>Popular Categories</h3>
+          <ul id="categories-list" class="chips"></ul>
+          <h3>Subscribe</h3>
+          <form id="newsletter-form" class="newsletter">
+            <input type="email" placeholder="Your email" required />
+            <button class="btn">Subscribe</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </template>
+
+  <template id="blog-template">
+    <section class="container">
+      <div class="toolbar">
+        <h2>Blog</h2>
+        <div class="search-filter">
+          <input id="blog-search" placeholder="Search posts..." />
+          <select id="category-filter"><option value="">All categories</option></select>
+        </div>
+      </div>
+      <div class="grid-3" id="blog-list"></div>
+    </section>
+  </template>
+
+  <template id="post-template">
+    <section class="container post">
+      <a href="#/blog" class="back">← Back to Blog</a>
+      <article>
+        <h1 id="post-title"></h1>
+        <div class="meta">By <span id="post-author"></span> • <time id="post-date"></time></div>
+        <img id="post-image" alt="post image" />
+        <div id="post-content" class="content"></div>
+      </article>
+      <aside>
+        <div class="card">
+          <h3>About the Author</h3>
+          <p id="post-author-bio"></p>
+        </div>
+        <div class="card">
+          <h3>Tags</h3>
+          <div id="post-tags" class="chips"></div>
+        </div>
+      </aside>
+
+      <section class="comments" id="comments">
+        <h3>Comments</h3>
+        <form id="comment-form" class="comment-form">
+          <input id="comment-name" placeholder="Your name" required />
+          <textarea id="comment-text" placeholder="Write a comment..." rows="3" required></textarea>
+          <button class="btn">Post Comment</button>
+        </form>
+        <div id="comments-list" class="comments-list"></div>
+      </section>
+    </section>
+  </template>
+
+  <template id="destinations-template">
+    <section class="container">
+      <h2>Destinations</h2>
+      <div id="dest-list" class="grid-3"></div>
+    </section>
+  </template>
+
+  <template id="destination-detail-template">
+    <section class="container">
+      <a href="#/destinations" class="back">← Back to Destinations</a>
+      <h1 id="dest-title"></h1>
+      <div class="grid-2">
+        <div>
+          <img id="dest-image" alt="destination" />
+          <div id="dest-content" class="content"></div>
+        </div>
+        <aside>
+          <div class="card">
+            <h3>Quick Tips</h3>
+            <ul id="dest-tips"></ul>
+          </div>
+          <div class="card">
+            <h3>Related Posts</h3>
+            <div id="dest-related" class="list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </template>
+
+  <template id="guides-template">
+    <section class="container">
+      <h2>Local Guides</h2>
+      <div id="guide-list" class="grid-3"></div>
+    </section>
+  </template>
+
+  <template id="guide-detail-template">
+    <section class="container guide-detail">
+      <a href="#/guides" class="back">← Back to Guides</a>
+      <div class="grid-2">
+        <div>
+          <img id="guide-photo" alt="guide photo" />
+          <h1 id="guide-name"></h1>
+          <p id="guide-bio"></p>
+          <p><strong>Expertise:</strong> <span id="guide-expertise"></span></p>
+          <a id="guide-contact" class="btn" href="#">Contact Guide</a>
+        </div>
+        <aside>
+          <div class="card">
+            <h3>Reviews</h3>
+            <div id="guide-reviews"></div>
+          </div>
+          <div class="card">
+            <h3>Guide's Posts</h3>
+            <div id="guide-posts" class="list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </template>
+
+  <template id="about-template">
+    <section class="container about">
+      <h2>About Namma Kudla</h2>
+      <p>Namma Kudla is a community curated travel blog celebrating the coastal city’s culture, food, and heritage. Built for travellers and locals to share stories and help each other explore.</p>
+      <div class="grid-3">
+        <div class="card"><img id="post-image" alt="post image" src="images/blog1.jpg" /><h4>Mission</h4><p>Connect travellers to authentic local experiences.</p></div>
+        <div class="card"><img id="post-image" alt="post image" src="images/kudla.jpg" /><h4>Vision</h4><p>Be the go-to resource for Kudla travel insights.</p></div>
+        <div class="card"><img id="post-image" alt="post image" src="images/get.jpg" /><h4>Get Involved</h4><p>Write for us, become a local guide or submit photos.</p></div>
+      </div>
+    </section>
+  </template>
+
+  <template id="contact-template">
+    <section class="container contact">
+      <h2>Contact Us</h2>
+      <form id="contact-form" class="card">
+        <input placeholder="Your name" required />
+        <input placeholder="Your email" type="email" required />
+        <textarea placeholder="Message" rows="4" required></textarea>
+        <button class="btn">Send</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="dashboard-template">
+    <section class="container dashboard">
+      <h2>Admin Dashboard (demo)</h2>
+      <div class="grid-3">
+        <div class="stat card"><h3 id="stat-users">0</h3><p>Total Users</p></div>
+        <div class="stat card"><h3 id="stat-posts">0</h3><p>Total Posts</p></div>
+        <div class="stat card"><h3 id="stat-comments">0</h3><p>Comments</p></div>
+      </div>
+      <div class="card">
+        <h3>Recent Activity</h3>
+        <div id="activity-list" class="list"></div>
+      </div>
+    </section>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
